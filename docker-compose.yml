@@ -38,6 +38,8 @@ services:
     build:
       context: ./backend
     container_name: chartersplit-backend
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
     restart: unless-stopped
     depends_on:
       db:
@@ -78,6 +80,8 @@ services:
       args:
         NEXT_PUBLIC_BASE_PATH: ${NEXT_PUBLIC_BASE_PATH:-}
     container_name: chartersplit-frontend
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
     restart: unless-stopped
     depends_on:
       - backend
